@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXAMEN - Projet BookSharingIA</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header .meta {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .context-box {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-left: 5px solid #ff6b6b;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+        }
+
+        .context-box h2 {
+            color: #c92a2a;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 6px solid #667eea;
+        }
+
+        .section-title {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 25px;
+            margin: -30px -30px 25px -30px;
+            border-radius: 15px 15px 0 0;
+            font-size: 1.4em;
+            font-weight: 600;
+        }
+
+        .question {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #51cf66;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .question-number {
+            background: #51cf66;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        .question-points {
+            background: #ff6b6b;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        .question-content {
+            color: #495057;
+            line-height: 1.8;
+        }
+
+        .question-content ul {
+            margin-left: 25px;
+            margin-top: 10px;
+        }
+
+        .question-content li {
+            margin-bottom: 8px;
+        }
+
+        .code-example {
+            background: #2d3748;
+            color: #48bb78;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            overflow-x: auto;
+            border: 2px solid #4a5568;
+        }
+
+        .highlight {
+            background: #ffd43b;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            border-left: 4px solid #20c997;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .info-box strong {
+            color: #087f5b;
+        }
+
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .summary-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .summary-table td {
+            padding: 15px;
+            border-bottom: 1px solid #dee2e6;
+            background: white;
+        }
+
+        .summary-table tr:last-child td {
+            border-bottom: none;
+            font-weight: 700;
+            background: #f8f9fa;
+            font-size: 1.1em;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 25px;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>📚 EXAMEN — Projet BookSharingIA</h1>
+        <div class="meta">
+            <strong>Durée :</strong> 3h + 1h pour ceux qui n'arrivent pas à finir<br>
+            <strong>Total :</strong> 100 points
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="context-box">
+            <h2>🎯 Contexte général</h2>
+            <p>Le projet <strong>BookSharingIA</strong> gère une bibliothèque numérique. Il permet actuellement :</p>
+            <ul>
+                <li>de gérer des livres (<code>Book</code>)</li>
+                <li>de gérer des emprunts (<code>Loan</code>)</li>
+            </ul>
+            <p style="margin-top: 15px;">Vous devez maintenant étendre le système pour inclure une nouvelle entité : <strong>Member</strong> (membre de la bibliothèque). Chaque membre peut emprunter plusieurs livres. Vous devrez également améliorer la logique des emprunts (<code>Loan</code>).</p>
+        </div>
+
+        <div class="section">
+            <div class="section-title">📋 Partie 1 — Analyse et conception (20 points)</div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 1</span>
+                    <span class="question-points">5 points</span>
+                </div>
+                <div class="question-content">
+                    <p>Décrivez le rôle des trois couches suivantes dans le projet BookSharingIA :</p>
+                    <ul>
+                        <li><span class="highlight">Domain</span></li>
+                        <li><span class="highlight">DataAccess</span></li>
+                        <li><span class="highlight">BusinessLogic</span></li>
+                    </ul>
+                    <p style="margin-top: 10px;">Expliquez brièvement ce que chaque couche contient et son rôle dans le bon fonctionnement de l'application.</p>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 2</span>
+                    <span class="question-points">5 points</span>
+                </div>
+                <div class="question-content">
+                    <p>En vous basant sur l'existant (<code>Book</code> et <code>Loan</code>), concevez la classe <span class="highlight">Member</span> (dans le dossier Domain) en C#.</p>
+                    <p style="margin-top: 10px;"><strong>Un membre possède :</strong></p>
+                    <ul>
+                        <li>un identifiant unique <code>Id</code></li>
+                        <li>un nom complet <code>FullName</code></li>
+                        <li>un courriel <code>Email</code></li>
+                        <li>une date d'inscription <code>JoinDate</code></li>
+                    </ul>
+                    <p style="margin-top: 10px;">Incluez un constructeur et une méthode <code>ToString()</code> claire.</p>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 3</span>
+                    <span class="question-points">10 points</span>
+                </div>
+                <div class="question-content">
+                    <p>Écrivez la commande SQL permettant de créer la table correspondante dans la base de données (<code>BookSharingDB</code>).</p>
+                    <p style="margin-top: 10px;">Expliquez brièvement le type de chaque champ et les contraintes nécessaires (clé primaire, NOT NULL, etc.).</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">💾 Partie 2 — Accès aux données (25 points)</div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 4</span>
+                    <span class="question-points">10 points</span>
+                </div>
+                <div class="question-content">
+                    <p>Créez la classe <span class="highlight">MemberRepository</span> dans le dossier DataAccess contenant les méthodes suivantes :</p>
+                    <ul>
+                        <li><code>IEnumerable&lt;Member&gt; GetAll()</code> ou <code>List&lt;Member&gt; GetAll()</code></li>
+                        <li><code>void Add(Member m)</code></li>
+                    </ul>
+                    <div class="info-box">
+                        <p><strong>Différence entre IEnumerable&lt;Member&gt; et List&lt;Member&gt; :</strong></p>
+                        <ul>
+                            <li><strong>IEnumerable :</strong> permet de parcourir les éléments sans les modifier</li>
+                            <li><strong>List :</strong> permet la modification ou l'accès par index</li>
+                        </ul>
+                    </div>
+                    <p>Expliquez votre choix pour le projet.</p>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 5</span>
+                    <span class="question-points">15 points</span>
+                </div>
+                <div class="question-content">
+                    <p>Complétez la méthode <code>Add(Member m)</code> pour qu'elle exécute une requête SQL INSERT dans la table <code>Members</code>.</p>
+                    <p style="margin-top: 10px;">Indiquez le code C# complet de cette méthode et expliquez comment les paramètres sont sécurisés (prévention des injections SQL via <code>SqlCommand.Parameters</code>).</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">⚙️ Partie 3 — Couche métier (30 points)</div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 6</span>
+                    <span class="question-points">10 points</span>
+                </div>
+                <div class="question-content">
+                    <p>Créez la classe <span class="highlight">MemberService</span> dans le dossier BusinessLogic.</p>
+                    <p style="margin-top: 10px;"><strong>Elle doit contenir :</strong></p>
+                    <ul>
+                        <li>une référence à <code>MemberRepository</code></li>
+                        <li>les méthodes :
+                            <ul>
+                                <li><code>IEnumerable&lt;Member&gt; GetAllMembers()</code></li>
+                                <li><code>void AddMember(Member m)</code></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <p style="margin-top: 10px;">Expliquez dans vos commentaires le rôle de cette couche métier dans la logique de validation avant insertion.</p>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 7</span>
+                    <span class="question-points">15 points</span>
+                </div>
+                <div class="question-content">
+                    <p>Ajoutez dans <code>AddMember(Member m)</code> des validations :</p>
+                    <ul>
+                        <li>le nom et l'email doivent être remplis</li>
+                        <li>l'email doit contenir un <code>@</code></li>
+                    </ul>
+                    <p style="margin-top: 10px;">Affichez une exception claire en cas d'erreur. Montrez le code complet.</p>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 8</span>
+                    <span class="question-points">10 points</span>
+                </div>
+                <div class="question-content">
+                    <p>Ajoutez une méthode <code>GetLoansByMemberId(int memberId)</code> dans la classe <span class="highlight">LoanRepository</span>.</p>
+                    <p style="margin-top: 10px;">Cette méthode retourne la liste des emprunts effectués par un membre donné.</p>
+                    <p style="margin-top: 10px;">Indiquez le code SQL et C# complet. Expliquez comment vous gérez la connexion et la fermeture de la base de données.</p>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 9</span>
+                    <span class="question-points">10 points</span>
+                </div>
+                <div class="question-content">
+                    <p>Dans la classe <span class="highlight">LoanService</span>, ajoutez une méthode <code>GetLoansByMember(int memberId)</code> qui appelle la méthode du dépôt (<code>LoanRepository</code>).</p>
+                    <p style="margin-top: 10px;"><strong>Expliquez en quelques lignes :</strong></p>
+                    <ul>
+                        <li>pourquoi cette méthode doit exister dans la couche métier</li>
+                        <li>et comment elle peut être utilisée dans la couche présentation</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">🖥️ Partie 4 — Couche de présentation (25 points)</div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 11</span>
+                    <span class="question-points">10 points</span>
+                </div>
+                <div class="question-content">
+                    <p>Ajoutez dans le menu principal du fichier <code>Program.cs</code> trois nouvelles options :</p>
+                    <ul>
+                        <li><strong>5.</strong> Voir les membres</li>
+                        <li><strong>6.</strong> Ajouter un membre</li>
+                        <li><strong>7.</strong> Voir les emprunts d'un membre</li>
+                    </ul>
+                    <p style="margin-top: 10px;">Écrivez les instructions du <code>case 5</code>, <code>case 6</code> et <code>case 7</code> pour :</p>
+                    <ul>
+                        <li>afficher la liste des membres</li>
+                        <li>ajouter un membre</li>
+                        <li>afficher les emprunts d'un membre (en utilisant son Id)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="question">
+                <div class="question-header">
+                    <span class="question-number">Question 12</span>
+                    <span class="question-points">5 points</span>
+                </div>
+                <div class="question-content">
+                    <p>Donnez un exemple de sortie console complète lorsque l'utilisateur ajoute un nouveau membre nommé <strong>"Votre_nom_prénom"</strong> avec l'adresse <strong>"votre adresse du collège"</strong>.</p>
+                    <p style="margin-top: 10px;"><strong>Exemple attendu :</strong></p>
+                    <div class="code-example">
+                        === Bibliothèque Multi-Tiers ===
+                        1. Voir les livres
+                        2. Ajouter un livre
+                        3. Enregistrer un emprunt
+                        4. Voir les emprunts
+                        5. Voir les membres
+                        6. Ajouter un membre
+                        7. Voir les emprunts d'un membre
+                        0. Quitter
+                        Choix : 6
+
+                        Nom complet : Mourad Sehboub
+                        Email : mourad.sehboub@collegelasalle.com
+                        Date d'inscription : 2025-10-21
+                        Membre ajouté avec succès !
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">📊 Barème récapitulatif</div>
+            <table class="summary-table">
+                <thead>
+                <tr>
+                    <th>Partie</th>
+                    <th style="text-align: center;">Points</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>Partie 1 — Analyse et conception</td>
+                    <td style="text-align: center;">20</td>
+                </tr>
+                <tr>
+                    <td>Partie 2 — Accès aux données</td>
+                    <td style="text-align: center;">25</td>
+                </tr>
+                <tr>
+                    <td>Partie 3 — Couche métier</td>
+                    <td style="text-align: center;">30</td>
+                </tr>
+                <tr>
+                    <td>Partie 4 — Couche de présentation</td>
+                    <td style="text-align: center;">25</td>
+                </tr>
+                <tr>
+                    <td><strong>TOTAL</strong></td>
+                    <td style="text-align: center;"><strong>100</strong></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="footer">
+        🎓 Bon courage !
+    </div>
+</div>
+</body>
+</html>
